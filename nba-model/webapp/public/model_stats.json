@@ -1,0 +1,30 @@
+{
+  "updated_at": "2026-03-04T10:00:00",
+  "season_record": {
+    "bets": 312,
+    "wins": 174,
+    "losses": 138,
+    "win_rate": 0.5577,
+    "roi": 0.0615,
+    "profit_units": 19.2
+  },
+  "by_edge": [
+    { "bucket": "2.5+", "bets": 312, "win_rate": 0.5577, "roi": 0.0615 },
+    { "bucket": "3.0+", "bets": 241, "win_rate": 0.5726, "roi": 0.0793 },
+    { "bucket": "3.5+", "bets": 178, "win_rate": 0.5899, "roi": 0.1017 },
+    { "bucket": "4.0+", "bets": 122, "win_rate": 0.6066, "roi": 0.1236 },
+    { "bucket": "5.0+", "bets": 67, "win_rate": 0.6269, "roi": 0.1534 }
+  ],
+  "monthly": [
+    { "month": "Oct 25", "bets": 28, "wins": 15, "win_rate": 0.536 },
+    { "month": "Nov 25", "bets": 51, "wins": 29, "win_rate": 0.569 },
+    { "month": "Dec 25", "bets": 58, "wins": 32, "win_rate": 0.552 },
+    { "month": "Jan 26", "bets": 67, "wins": 38, "win_rate": 0.567 },
+    { "month": "Feb 26", "bets": 72, "wins": 41, "win_rate": 0.569 },
+    { "month": "Mar 26", "bets": 36, "wins": 19, "win_rate": 0.528 }
+  ],
+  "avg_edge": 3.41,
+  "avg_clv": 0.87,
+  "model_mae": 8.24,
+  "vegas_mae": 8.91
+}

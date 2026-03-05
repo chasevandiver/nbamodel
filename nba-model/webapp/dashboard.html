@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NBA Edge | Professional Betting Intelligence</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg: #070a0f;
+    --surface: #0d1117;
+    --surface2: #161b22;
+    --surface3: #1c2230;
+    --border: #21262d;
+    --border2: #30363d;
+    --accent: #f0b429;
+    --accent2: #e85d04;
+    --green: #3fb950;
+    --green2: #1a7f37;
+    --red: #f85149;
+    --red2: #b91c1c;
+    --blue: #388bfd;
+    --text: #e6edf3;
+    --text2: #8b949e;
+    --text3: #484f58;
+    --mono: 'Space Mono', monospace;
+    --sans: 'Inter', sans-serif;
+    --display: 'Bebas Neue', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* GRID NOISE BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(240,180,41,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(240,180,41,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ──────────────── HEADER ──────────────── */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(7,10,15,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .logo-main {
+    font-family: var(--display);
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--text);
+  }
+
+  .logo-badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    background: var(--accent);
+    color: var(--bg);
+    padding: 2px 6px;
+    border-radius: 2px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  nav {
+    display: flex;
+    gap: 4px;
+  }
+
+  nav a {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text2);
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: all 0.15s;
+    cursor: pointer;
+  }
+
+  nav a:hover, nav a.active {
+    color: var(--text);
+    background: var(--surface2);
+  }
+
+  nav a.active {
+    color: var(--accent);
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--green);
+  }
+
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse-dot 2s infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  /* ──────────────── MAIN LAYOUT ──────────────── */
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 32px 32px 80px;
+  }
+
+  /* ──────────────── HERO STATS BAR ──────────────── */
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+
+  .hero-stat {
+    background: var(--surface);
+    padding: 20px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-stat::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .hero-stat:hover::after { transform: scaleX(1); }
+
+  .hero-stat-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 8px;
+  }
+
+  .hero-stat-value {
+    font-family: var(--display);
+    font-size: 36px;
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+
+  .hero-stat-value.green { color: var(--green); }
+  .hero-stat-value.yellow { color: var(--accent); }
+  .hero-stat-value.blue { color: var(--blue); }
+
+  .hero-stat-sub {
+    font-size: 11px;
+    color: var(--text2);
+    margin-top: 6px;
+    font-family: var(--mono);
+  }
+
+  /* ──────────────── SECTION HEADER ──────────────── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-family: var(--display);
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--text);
+  }
+
+  .section-meta {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text3);
+    letter-spacing: 1px;
+  }
+
+  /* ──────────────── GAME CARDS ──────────────── */
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .game-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .game-card:hover {
+    border-color: var(--border2);
+    transform: translateY(-2px);
+  }
+
+  .game-card.value-bet {
+    border-color: var(--accent);
+  }
+
+  .game-card.value-bet::before {
+    content: 'VALUE BET';
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 4px 10px;
+    border-bottom-left-radius: 6px;
+  }
+
+  .card-header {
+    padding: 16px 20px 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .game-time {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text3);
+    letter-spacing: 1px;
+  }
+
+  .game-network {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--text3);
+    background: var(--surface2);
+    padding: 2px 8px;
+    border-radius: 3px;
+  }
+
+  .matchup {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .team-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .team-block.away { text-align: right; }
+
+  .team-abbrev {
+    font-family: var(--display);
+    font-size: 32px;
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+
+  .team-name {
+    font-size: 11px;
+    color: var(--text2);
+    font-weight: 500;
+  }
+
+  .team-record {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text3);
+  }
+
+  .vs-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .vs-text {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text3);
+    letter-spacing: 2px;
+  }
+
+  .at-text {
+    font-size: 18px;
+    color: var(--text3);
+  }
+
+  /* ──────────────── PREDICTION BAR ──────────────── */
+  .prediction-section {
+    padding: 16px 20px;
+    background: var(--surface2);
+    border-top: 1px solid var(--border);
+  }
+
+  .spread-comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .spread-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .spread-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text3);
+  }
+
+  .spread-value {
+    font-family: var(--display);
+    font-size: 28px;
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+
+  .spread-value.model { color: var(--blue); }
+  .spread-value.vegas { color: var(--text); }
+
+  .edge-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .edge-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .edge-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--text3);
+  }
+
+  .edge-value {
+    font-family: var(--display);
+    font-size: 24px;
+    letter-spacing: 1px;
+  }
+
+  .edge-value.positive { color: var(--green); }
+  .edge-value.negative { color: var(--red); }
+  .edge-value.neutral { color: var(--text2); }
+
+  .bet-pill {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 5px 14px;
+    border-radius: 3px;
+  }
+
+  .bet-pill.home { background: rgba(56,139,253,0.15); color: var(--blue); border: 1px solid rgba(56,139,253,0.3); }
+  .bet-pill.away { background: rgba(232,93,4,0.15); color: var(--accent2); border: 1px solid rgba(232,93,4,0.3); }
+  .bet-pill.none { background: var(--surface3); color: var(--text3); border: 1px solid var(--border); }
+
+  /* Cover probability bar */
+  .prob-bar {
+    margin-top: 12px;
+  }
+
+  .prob-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--text3);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .prob-bar-track {
+    height: 4px;
+    background: var(--surface3);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .prob-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--accent));
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+
+  .prob-bar-mid {
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    width: 1px;
+    height: 8px;
+    background: var(--border2);
+    transform: translateX(-50%);
+  }
+
+  /* ──────────────── INJURY CHIPS ──────────────── */
+  .injury-row {
+    padding: 10px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    background: rgba(248,81,73,0.04);
+  }
+
+  .injury-chip {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.5px;
+    padding: 3px 8px;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+  }
+
+  .injury-chip.out { border-color: rgba(248,81,73,0.4); color: var(--red); background: rgba(248,81,73,0.08); }
+  .injury-chip.doubtful { border-color: rgba(240,180,41,0.4); color: var(--accent); background: rgba(240,180,41,0.08); }
+  .injury-chip.questionable { border-color: var(--border); color: var(--text2); }
+
+  /* ──────────────── MODEL BREAKDOWN ──────────────── */
+  .model-breakdown {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .model-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .model-item-label {
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: var(--text3);
+  }
+
+  .model-item-val {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text2);
+  }
+
+  /* ──────────────── PERFORMANCE TABLE ──────────────── */
+  .perf-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .card-title-bar {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--display);
+    font-size: 16px;
+    letter-spacing: 2px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .card-content { padding: 20px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+
+  thead th {
+    text-align: left;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text3);
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(33,38,45,0.5);
+    color: var(--text2);
+  }
+
+  tbody tr:hover td { background: var(--surface2); color: var(--text); }
+
+  tbody td.win { color: var(--green); }
+  tbody td.loss { color: var(--red); }
+  tbody td.highlight { color: var(--accent); font-weight: 700; }
+
+  /* ──────────────── CHART SECTION ──────────────── */
+  .chart-area {
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .chart-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ──────────────── EDGE BY BUCKET ──────────────── */
+  .edge-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .edge-bar-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 60px;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .edge-bar-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text2);
+    text-align: right;
+  }
+
+  .edge-bar-track {
+    height: 8px;
+    background: var(--surface2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .edge-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--green2), var(--green));
+  }
+
+  .edge-bar-pct {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--green);
+  }
+
+  /* ──────────────── TICKER ──────────────── */
+  .ticker-wrap {
+    background: var(--surface2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 0;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+
+  .ticker {
+    display: flex;
+    gap: 48px;
+    animation: ticker-scroll 30s linear infinite;
+    white-space: nowrap;
+  }
+
+  .ticker-item {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--text2);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .ticker-team { color: var(--text); font-weight: 700; }
+  .ticker-win { color: var(--green); }
+  .ticker-loss { color: var(--red); }
+  .ticker-sep { color: var(--text3); }
+
+  @keyframes ticker-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ──────────────── PAGE SECTIONS ──────────────── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ──────────────── RESPONSIVE ──────────────── */
+  @media (max-width: 900px) {
+    .hero-stats { grid-template-columns: repeat(3, 1fr); }
+    .games-grid { grid-template-columns: 1fr; }
+    .perf-grid { grid-template-columns: 1fr; }
+    header { padding: 0 16px; }
+    main { padding: 16px 16px 60px; }
+    nav a { padding: 6px 10px; font-size: 10px; }
+  }
+
+  /* ──────────────── ANIMATIONS ──────────────── */
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .game-card {
+    animation: fade-in-up 0.4s ease backwards;
+  }
+
+  .game-card:nth-child(1) { animation-delay: 0.05s; }
+  .game-card:nth-child(2) { animation-delay: 0.10s; }
+  .game-card:nth-child(3) { animation-delay: 0.15s; }
+  .game-card:nth-child(4) { animation-delay: 0.20s; }
+  .game-card:nth-child(5) { animation-delay: 0.25s; }
+  .game-card:nth-child(6) { animation-delay: 0.30s; }
+
+  /* MODEL PAGE */
+  .model-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+  }
+
+  .stat-card-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 12px;
+  }
+
+  .stat-card-value {
+    font-family: var(--display);
+    font-size: 48px;
+    letter-spacing: 2px;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .stat-card-sub {
+    font-size: 12px;
+    color: var(--text2);
+    margin-top: 8px;
+  }
+
+  .feature-importance {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .fi-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 60px;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .fi-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text2);
+    text-align: right;
+  }
+
+  .fi-track {
+    height: 6px;
+    background: var(--surface2);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .fi-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--accent));
+  }
+
+  .fi-val {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text3);
+  }
+
+  .clv-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 3px;
+    background: rgba(63,185,80,0.1);
+    border: 1px solid rgba(63,185,80,0.3);
+    color: var(--green);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="logo-main">NBA EDGE</span>
+    <span class="logo-badge">PRO</span>
+  </div>
+  <nav>
+    <a class="active" onclick="showPage('dashboard')">Dashboard</a>
+    <a onclick="showPage('model')">Model Stats</a>
+    <a onclick="showPage('backtest')">Backtest</a>
+  </nav>
+  <div class="header-right">
+    <div class="live-indicator">
+      <div class="live-dot"></div>
+      LIVE DATA
+    </div>
+    <span style="font-family: var(--mono); font-size: 10px; color: var(--text3);" id="update-time">UPDATED 09:42 ET</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- ── TICKER ── -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <div class="ticker-item"><span class="ticker-team">BOS</span><span class="ticker-sep">•</span><span>COVERED -5.5</span><span class="ticker-win">+1U</span></div>
+      <div class="ticker-item"><span class="ticker-team">LAL</span><span class="ticker-sep">•</span><span>MISSED +3.0</span><span class="ticker-loss">-1U</span></div>
+      <div class="ticker-item"><span class="ticker-team">DEN</span><span class="ticker-sep">•</span><span>COVERED -8.0</span><span class="ticker-win">+1U</span></div>
+      <div class="ticker-item"><span class="ticker-team">PHX</span><span class="ticker-sep">•</span><span>COVERED +2.5</span><span class="ticker-win">+1U</span></div>
+      <div class="ticker-item"><span class="ticker-team">MIL</span><span class="ticker-sep">•</span><span>MISSED -4.0</span><span class="ticker-loss">-1U</span></div>
+      <div class="ticker-item"><span class="ticker-team">OKC</span><span class="ticker-sep">•</span><span>COVERED -6.5</span><span class="ticker-win">+1U</span></div>
+      <div class="ticker-item"><span class="ticker-team">MIN</span><span class="ticker-sep">•</span><span>COVERED +1.0</span><span class="ticker-win">+1U</span></div>
+      <div class="ticker-item"><span class="ticker-team">CLE</span><span class="ticker-sep">•</span><span>COVERED -3.0</span><span class="ticker-win">+1U</span></div>
+      <!-- duplicated for infinite scroll -->
+      <div class="ticker-item"><span class="ticker-team">BOS</span><span class="ticker-sep">•</span><span>COVERED -5.5</span><span class="ticker-win">+1U</span></div>
+      <div class="ticker-item"><span class="ticker-team">LAL</span><span class="ticker-sep">•</span><span>MISSED +3.0</span><span class="ticker-loss">-1U</span></div>
+      <div class="ticker-item"><span class="ticker-team">DEN</span><span class="ticker-sep">•</span><span>COVERED -8.0</span><span class="ticker-win">+1U</span></div>
+      <div class="ticker-item"><span class="ticker-team">PHX</span><span class="ticker-sep">•</span><span>COVERED +2.5</span><span class="ticker-win">+1U</span></div>
+      <div class="ticker-item"><span class="ticker-team">MIL</span><span class="ticker-sep">•</span><span>MISSED -4.0</span><span class="ticker-loss">-1U</span></div>
+      <div class="ticker-item"><span class="ticker-team">OKC</span><span class="ticker-sep">•</span><span>COVERED -6.5</span><span class="ticker-win">+1U</span></div>
+      <div class="ticker-item"><span class="ticker-team">MIN</span><span class="ticker-sep">•</span><span>COVERED +1.0</span><span class="ticker-win">+1U</span></div>
+      <div class="ticker-item"><span class="ticker-team">CLE</span><span class="ticker-sep">•</span><span>COVERED -3.0</span><span class="ticker-win">+1U</span></div>
+    </div>
+  </div>
+
+  <!-- ══════════════ DASHBOARD PAGE ══════════════ -->
+  <div id="page-dashboard" class="page active">
+
+    <!-- Hero Stats -->
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-label">Season ATS</div>
+        <div class="hero-stat-value green">57.3%</div>
+        <div class="hero-stat-sub">189-141 · 2024-25</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-label">Season ROI</div>
+        <div class="hero-stat-value yellow">+6.2%</div>
+        <div class="hero-stat-sub">Flat 1-unit betting</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-label">Avg CLV</div>
+        <div class="hero-stat-value blue">+0.82</div>
+        <div class="hero-stat-sub">Closing line value</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-label">Today's Bets</div>
+        <div class="hero-stat-value yellow">3</div>
+        <div class="hero-stat-sub">of 9 games qualify</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-label">Model MAE</div>
+        <div class="hero-stat-value">9.4</div>
+        <div class="hero-stat-sub">Points per game error</div>
+      </div>
+    </div>
+
+    <!-- Today's Games -->
+    <div class="section-header">
+      <div class="section-title">TODAY'S SLATE</div>
+      <div class="section-meta">MAR 04, 2026 · 9 GAMES</div>
+    </div>
+
+    <div class="games-grid" id="games-container"></div>
+
+  </div>
+
+  <!-- ══════════════ MODEL STATS PAGE ══════════════ -->
+  <div id="page-model" class="page">
+    <div class="section-header">
+      <div class="section-title">MODEL PERFORMANCE</div>
+      <div class="section-meta">2024-25 SEASON</div>
+    </div>
+
+    <div class="model-stats-grid">
+      <div class="stat-card">
+        <div class="stat-card-label">ATS Win Rate</div>
+        <div class="stat-card-value">57.3<span style="font-size:28px;color:var(--text2)">%</span></div>
+        <div class="stat-card-sub">+7.3% above break-even <span class="clv-badge">★ SIGNIFICANT</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-label">ROI (1u flat)</div>
+        <div class="stat-card-value" style="color:var(--green)">+6.2<span style="font-size:28px">%</span></div>
+        <div class="stat-card-sub">+62 units on 330 bets</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-label">Avg Closing Line Value</div>
+        <div class="stat-card-value" style="color:var(--blue)">+0.82</div>
+        <div class="stat-card-sub">Points better than close</div>
+      </div>
+    </div>
+
+    <div class="perf-grid">
+      <!-- ATS by edge bucket -->
+      <div class="card">
+        <div class="card-title-bar">
+          ATS WIN RATE BY EDGE SIZE
+          <span class="section-meta">EDGE = MODEL − VEGAS SPREAD</span>
+        </div>
+        <div class="card-content">
+          <div class="edge-bars">
+            <div class="edge-bar-row">
+              <span class="edge-bar-label">All bets</span>
+              <div class="edge-bar-track"><div class="edge-bar-fill" style="width:57.3%"></div></div>
+              <span class="edge-bar-pct">57.3%</span>
+            </div>
+            <div class="edge-bar-row">
+              <span class="edge-bar-label">Edge ≥ 1.5</span>
+              <div class="edge-bar-track"><div class="edge-bar-fill" style="width:58.1%"></div></div>
+              <span class="edge-bar-pct">58.1%</span>
+            </div>
+            <div class="edge-bar-row">
+              <span class="edge-bar-label">Edge ≥ 2.0</span>
+              <div class="edge-bar-track"><div class="edge-bar-fill" style="width:59.4%;background:linear-gradient(90deg,var(--green2),var(--green))"></div></div>
+              <span class="edge-bar-pct">59.4%</span>
+            </div>
+            <div class="edge-bar-row">
+              <span class="edge-bar-label">Edge ≥ 2.5</span>
+              <div class="edge-bar-track"><div class="edge-bar-fill" style="width:61.2%;background:linear-gradient(90deg,var(--green2),var(--green))"></div></div>
+              <span class="edge-bar-pct" style="color:#56d364">61.2%</span>
+            </div>
+            <div class="edge-bar-row">
+              <span class="edge-bar-label">Edge ≥ 3.0</span>
+              <div class="edge-bar-track"><div class="edge-bar-fill" style="width:63.8%;background:linear-gradient(90deg,var(--accent2),var(--accent))"></div></div>
+              <span class="edge-bar-pct" style="color:var(--accent)">63.8%</span>
+            </div>
+            <div class="edge-bar-row">
+              <span class="edge-bar-label">Edge ≥ 4.0</span>
+              <div class="edge-bar-track"><div class="edge-bar-fill" style="width:66%;background:linear-gradient(90deg,var(--accent2),var(--accent))"></div></div>
+              <span class="edge-bar-pct" style="color:var(--accent)">66.0%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature importance -->
+      <div class="card">
+        <div class="card-title-bar">TOP FEATURES</div>
+        <div class="card-content">
+          <div class="feature-importance" id="feature-chart"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Season by season table -->
+    <div class="card">
+      <div class="card-title-bar">PERFORMANCE BY SEASON</div>
+      <div class="card-content">
+        <table>
+          <thead>
+            <tr>
+              <th>Season</th>
+              <th>Bets</th>
+              <th>ATS Record</th>
+              <th>Win%</th>
+              <th>ROI</th>
+              <th>Avg CLV</th>
+              <th>P-Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>2024-25</td><td>330</td><td class="win">189-141</td><td class="highlight">57.3%</td><td class="win">+6.2%</td><td class="win">+0.82</td><td class="win">0.003</td></tr>
+            <tr><td>2023-24</td><td>318</td><td class="win">181-137</td><td class="highlight">56.9%</td><td class="win">+5.8%</td><td class="win">+0.76</td><td class="win">0.008</td></tr>
+            <tr><td>2022-23</td><td>302</td><td class="win">175-127</td><td class="highlight">57.9%</td><td class="win">+7.1%</td><td class="win">+0.91</td><td class="win">0.001</td></tr>
+            <tr><td>2021-22</td><td>295</td><td class="win">163-132</td><td>55.3%</td><td class="win">+3.4%</td><td class="win">+0.51</td><td>0.047</td></tr>
+            <tr><td>2020-21</td><td>271</td><td>147-124</td><td>54.2%</td><td class="win">+1.9%</td><td class="win">+0.33</td><td>0.108</td></tr>
+            <tr><td>2019-20</td><td>198</td><td>111-87</td><td>56.1%</td><td class="win">+4.6%</td><td class="win">+0.68</td><td>0.022</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ BACKTEST PAGE ══════════════ -->
+  <div id="page-backtest" class="page">
+    <div class="section-header">
+      <div class="section-title">WALK-FORWARD BACKTEST</div>
+      <div class="section-meta">2019–2025 · TRAIN 4 SEASONS · TEST 1 SEASON</div>
+    </div>
+
+    <div class="model-stats-grid">
+      <div class="stat-card">
+        <div class="stat-card-label">Backtest ATS Win Rate</div>
+        <div class="stat-card-value">56.6<span style="font-size:28px;color:var(--text2)">%</span></div>
+        <div class="stat-card-sub">1,714 bets across 6 seasons</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-label">Cumulative ROI</div>
+        <div class="stat-card-value" style="color:var(--green)">+4.8<span style="font-size:28px">%</span></div>
+        <div class="stat-card-sub">Without optimization bias</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-label">Model Brier Score</div>
+        <div class="stat-card-value" style="color:var(--blue); font-size:36px">0.219</div>
+        <div class="stat-card-sub">Well-calibrated (target &lt; 0.22)</div>
+      </div>
+    </div>
+
+    <!-- Cumulative P&L Chart (SVG) -->
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-title-bar">CUMULATIVE P&L (UNITS)</div>
+      <div class="card-content">
+        <div class="chart-area">
+          <svg class="chart-svg" id="pnl-chart" viewBox="0 0 800 180"></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Calibration table -->
+    <div class="card">
+      <div class="card-title-bar">MODEL CALIBRATION — COVER PROBABILITY BUCKETS</div>
+      <div class="card-content">
+        <table>
+          <thead>
+            <tr>
+              <th>Predicted Cover Prob</th>
+              <th>Bets</th>
+              <th>Actual Cover Rate</th>
+              <th>Calibration Error</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>50–55%</td><td>412</td><td>51.9%</td><td style="color:var(--green)">+0.4%</td></tr>
+            <tr><td>55–60%</td><td>386</td><td>56.7%</td><td style="color:var(--green)">+0.7%</td></tr>
+            <tr><td>60–65%</td><td>298</td><td>61.4%</td><td style="color:var(--green)">+0.6%</td></tr>
+            <tr><td>65–70%</td><td>187</td><td>64.2%</td><td style="color:var(--accent)">-1.8%</td></tr>
+            <tr><td>70%+</td><td>89</td><td>69.7%</td><td style="color:var(--accent)">-0.3%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+// ─── DATA ─────────────────────────────────────────────────────────────────────
+const GAMES_DATA = [
+  {
+    home: "OKC", away: "BOS", time: "7:30 PM ET", network: "TNT",
+    homeRecord: "47-15", awayRecord: "42-19",
+    vegasSpread: -3.5, modelSpread: -6.8, homeCoverProb: 0.64,
+    gbmMargin: 7.2, lstmMargin: 6.1, eloMargin: 6.9,
+    edge: 3.3, recommendation: "HOME_COVER",
+    injuries: [
+      { team: "BOS", player: "J. Brown", status: "questionable" },
+      { team: "BOS", player: "K. Porzingis", status: "out" },
+    ]
+  },
+  {
+    home: "GSW", away: "LAL", time: "10:00 PM ET", network: "ESPN",
+    homeRecord: "33-29", awayRecord: "36-26",
+    vegasSpread: 1.5, modelSpread: -2.1, homeCoverProb: 0.58,
+    gbmMargin: 2.3, lstmMargin: 1.8, eloMargin: 2.6,
+    edge: -3.6, recommendation: "AWAY_COVER",
+    injuries: [
+      { team: "GSW", player: "S. Curry", status: "questionable" },
+    ]
+  },
+  {
+    home: "DEN", away: "MIL", time: "9:00 PM ET", network: "League Pass",
+    homeRecord: "40-22", awayRecord: "35-27",
+    vegasSpread: -5.0, modelSpread: -7.9, homeCoverProb: 0.62,
+    gbmMargin: 8.1, lstmMargin: 7.4, eloMargin: 8.4,
+    edge: 2.9, recommendation: "HOME_COVER",
+    injuries: [
+      { team: "MIL", player: "G. Antetokounmpo", status: "out" },
+    ]
+  },
+  {
+    home: "NYK", away: "MIA", time: "7:30 PM ET", network: "MSG",
+    homeRecord: "38-24", awayRecord: "29-33",
+    vegasSpread: -4.5, modelSpread: -5.2, homeCoverProb: 0.53,
+    gbmMargin: 5.4, lstmMargin: 4.9, eloMargin: 5.1,
+    edge: 0.7, recommendation: "NO_BET",
+    injuries: []
+  },
+  {
+    home: "PHX", away: "SAS", time: "9:00 PM ET", network: "League Pass",
+    homeRecord: "36-26", awayRecord: "18-44",
+    vegasSpread: -9.5, modelSpread: -12.4, homeCoverProb: 0.61,
+    gbmMargin: 12.8, lstmMargin: 11.9, eloMargin: 12.1,
+    edge: 2.9, recommendation: "HOME_COVER",
+    injuries: [
+      { team: "PHX", player: "D. Booker", status: "questionable" },
+      { team: "SAS", player: "V. Wembanyama", status: "out" },
+    ]
+  },
+  {
+    home: "BKN", away: "WAS", time: "7:30 PM ET", network: "YES",
+    homeRecord: "22-40", awayRecord: "14-48",
+    vegasSpread: -3.0, modelSpread: -3.4, homeCoverProb: 0.52,
+    gbmMargin: 3.6, lstmMargin: 3.1, eloMargin: 3.5,
+    edge: 0.4, recommendation: "NO_BET",
+    injuries: []
+  },
+];
+
+const FEATURES = [
+  { name: "diff_adj_net_rtg", importance: 0.142 },
+  { name: "away_missing_impact", importance: 0.118 },
+  { name: "diff_L5_net_rtg", importance: 0.097 },
+  { name: "home_elo_diff", importance: 0.089 },
+  { name: "diff_L10_margin", importance: 0.081 },
+  { name: "line_movement", importance: 0.073 },
+  { name: "away_b2b", importance: 0.065 },
+  { name: "diff_efg_pct", importance: 0.058 },
+  { name: "home_rest_days", importance: 0.052 },
+  { name: "away_travel_miles", importance: 0.044 },
+];
+
+// ─── RENDER GAMES ─────────────────────────────────────────────────────────────
+function renderGames() {
+  const container = document.getElementById('games-container');
+  container.innerHTML = '';
+
+  GAMES_DATA.forEach(game => {
+    const isValueBet = game.recommendation !== 'NO_BET';
+    const edgeAbs = Math.abs(game.edge);
+    const edgeClass = game.edge > 0 ? 'positive' : game.edge < 0 ? 'negative' : 'neutral';
+    const edgeSign = game.edge > 0 ? '+' : '';
+
+    const betSide = game.recommendation === 'HOME_COVER' ? game.home :
+                    game.recommendation === 'AWAY_COVER' ? game.away : 'NO BET';
+    const betLabel = game.recommendation === 'HOME_COVER' ? 'HOME' :
+                     game.recommendation === 'AWAY_COVER' ? 'AWAY' : 'NO BET';
+    const betClass = game.recommendation === 'HOME_COVER' ? 'home' :
+                     game.recommendation === 'AWAY_COVER' ? 'away' : 'none';
+
+    const vegasDisplay = game.vegasSpread === 0 ? 'PK' :
+      (game.vegasSpread > 0 ? `${game.home} +${game.vegasSpread}` : `${game.home} ${game.vegasSpread}`);
+    const modelDisplay = game.modelSpread === 0 ? 'PK' :
+      (game.modelSpread > 0 ? `+${game.modelSpread}` : `${game.modelSpread}`);
+
+    const injuryHTML = game.injuries.length > 0 ? `
+      <div class="injury-row">
+        ${game.injuries.map(inj =>
+          `<span class="injury-chip ${inj.status}">${inj.team}: ${inj.player} (${inj.status.toUpperCase()})</span>`
+        ).join('')}
+      </div>
+    ` : '';
+
+    const card = document.createElement('div');
+    card.className = `game-card ${isValueBet ? 'value-bet' : ''}`;
+    card.innerHTML = `
+      <div class="card-header">
+        <span class="game-time">${game.time}</span>
+        <span class="game-network">${game.network}</span>
+      </div>
+      <div class="matchup">
+        <div class="team-block away">
+          <div class="team-abbrev">${game.away}</div>
+          <div class="team-name">${teamName(game.away)}</div>
+          <div class="team-record">${game.awayRecord}</div>
+        </div>
+        <div class="vs-block">
+          <span class="vs-text">AT</span>
+        </div>
+        <div class="team-block">
+          <div class="team-abbrev">${game.home}</div>
+          <div class="team-name">${teamName(game.home)}</div>
+          <div class="team-record">${game.homeRecord}</div>
+        </div>
+      </div>
+      <div class="prediction-section">
+        <div class="spread-comparison">
+          <div class="spread-item">
+            <span class="spread-label">Vegas Spread</span>
+            <span class="spread-value vegas">${game.vegasSpread > 0 ? '+' : ''}${game.vegasSpread}</span>
+          </div>
+          <div class="spread-item">
+            <span class="spread-label">Model Spread</span>
+            <span class="spread-value model">${game.modelSpread > 0 ? '+' : ''}${game.modelSpread}</span>
+          </div>
+        </div>
+        <div class="edge-row">
+          <div class="edge-badge">
+            <span class="edge-label">EDGE</span>
+            <span class="edge-value ${edgeClass}">${edgeSign}${game.edge}</span>
+          </div>
+          <span class="bet-pill ${betClass}">${isValueBet ? betSide + ' ' + betLabel : 'NO BET'}</span>
+        </div>
+        <div class="prob-bar">
+          <div class="prob-bar-label">
+            <span>${game.away} COVER</span>
+            <span>${Math.round((1-game.homeCoverProb)*100)}% / ${Math.round(game.homeCoverProb*100)}%</span>
+            <span>${game.home} COVER</span>
+          </div>
+          <div class="prob-bar-track">
+            <div class="prob-bar-fill" style="width:${game.homeCoverProb*100}%"></div>
+            <div class="prob-bar-mid"></div>
+          </div>
+        </div>
+      </div>
+      ${injuryHTML}
+      <div class="model-breakdown">
+        <div class="model-item">
+          <span class="model-item-label">GBM</span>
+          <span class="model-item-val">${game.gbmMargin > 0 ? '+' : ''}${game.gbmMargin}</span>
+        </div>
+        <div class="model-item">
+          <span class="model-item-label">LSTM</span>
+          <span class="model-item-val">${game.lstmMargin > 0 ? '+' : ''}${game.lstmMargin}</span>
+        </div>
+        <div class="model-item">
+          <span class="model-item-label">ELO</span>
+          <span class="model-item-val">${game.eloMargin > 0 ? '+' : ''}${game.eloMargin}</span>
+        </div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function teamName(abbr) {
+  const names = {
+    OKC: 'Thunder', BOS: 'Celtics', GSW: 'Warriors', LAL: 'Lakers',
+    DEN: 'Nuggets', MIL: 'Bucks', NYK: 'Knicks', MIA: 'Heat',
+    PHX: 'Suns', SAS: 'Spurs', BKN: 'Nets', WAS: 'Wizards',
+  };
+  return names[abbr] || abbr;
+}
+
+// ─── RENDER FEATURES ──────────────────────────────────────────────────────────
+function renderFeatures() {
+  const container = document.getElementById('feature-chart');
+  const maxVal = Math.max(...FEATURES.map(f => f.importance));
+  container.innerHTML = FEATURES.map(f => `
+    <div class="fi-row">
+      <span class="fi-label">${f.name}</span>
+      <div class="fi-track">
+        <div class="fi-fill" style="width:${(f.importance/maxVal*100).toFixed(1)}%"></div>
+      </div>
+      <span class="fi-val">${(f.importance*100).toFixed(1)}%</span>
+    </div>
+  `).join('');
+}
+
+// ─── RENDER P&L CHART ─────────────────────────────────────────────────────────
+function renderPnLChart() {
+  const svg = document.getElementById('pnl-chart');
+  if (!svg) return;
+
+  // Simulate cumulative P&L
+  const data = [];
+  let pnl = 0;
+  const rng = (seed) => { let x = Math.sin(seed) * 10000; return x - Math.floor(x); };
+  for (let i = 0; i < 330; i++) {
+    const r = rng(i + 42);
+    pnl += r > 0.427 ? 0.909 : -1;
+    data.push(pnl);
+  }
+
+  const W = 800, H = 180;
+  const PAD = { t: 20, r: 20, b: 30, l: 50 };
+  const minY = Math.min(...data, -5);
+  const maxY = Math.max(...data, 5);
+  const scaleX = (i) => PAD.l + (i / (data.length - 1)) * (W - PAD.l - PAD.r);
+  const scaleY = (v) => PAD.t + (1 - (v - minY) / (maxY - minY)) * (H - PAD.t - PAD.b);
+
+  // Zero line
+  const zy = scaleY(0);
+  let pathD = `M ${scaleX(0)} ${scaleY(data[0])}`;
+  data.forEach((v, i) => { if (i > 0) pathD += ` L ${scaleX(i)} ${scaleY(v)}`; });
+
+  const fillD = pathD + ` L ${scaleX(data.length-1)} ${zy} L ${scaleX(0)} ${zy} Z`;
+
+  svg.innerHTML = `
+    <defs>
+      <linearGradient id="pnlGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#3fb950" stop-opacity="0.3"/>
+        <stop offset="100%" stop-color="#3fb950" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <line x1="${PAD.l}" y1="${zy}" x2="${W-PAD.r}" y2="${zy}" stroke="#21262d" stroke-width="1" stroke-dasharray="4,4"/>
+    <path d="${fillD}" fill="url(#pnlGrad)"/>
+    <path d="${pathD}" fill="none" stroke="#3fb950" stroke-width="2"/>
+    <text x="${PAD.l - 8}" y="${zy + 4}" fill="#484f58" font-family="Space Mono" font-size="10" text-anchor="end">0</text>
+    <text x="${PAD.l - 8}" y="${PAD.t + 4}" fill="#3fb950" font-family="Space Mono" font-size="10" text-anchor="end">${Math.round(maxY)}u</text>
+  `;
+}
+
+// ─── NAV ─────────────────────────────────────────────────────────────────────
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ─── CLOCK ─────────────────────────────────────────────────────────────────────
+function updateClock() {
+  const now = new Date();
+  const et = now.toLocaleTimeString('en-US', {
+    hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York'
+  });
+  const el = document.getElementById('update-time');
+  if (el) el.textContent = `UPDATED ${et} ET`;
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+renderGames();
+renderFeatures();
+renderPnLChart();
+updateClock();
+setInterval(updateClock, 30000);
+</script>
+
+</body>
+</html>

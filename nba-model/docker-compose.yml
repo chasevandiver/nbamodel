@@ -1,0 +1,41 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: nba_model
+      POSTGRES_PASSWORD: changeme
+      POSTGRES_DB: nba_model
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  api:
+    build: .
+    command: uvicorn predictions.api:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://nba_model:changeme@db:5432/nba_model
+    depends_on:
+      - db
+    volumes:
+      - .:/app
+    restart: unless-stopped
+
+  scheduler:
+    build: .
+    command: python scripts/daily_pipeline.py
+    environment:
+      DATABASE_URL: postgresql://nba_model:changeme@db:5432/nba_model
+    depends_on:
+      - db
+    volumes:
+      - .:/app
+    restart: unless-stopped
+
+volumes:
+  pg_data:
