@@ -1,0 +1,65 @@
+databases:
+  - name: nba-model-db
+    databaseName: nba_model
+    user: nba_model
+    plan: free
+
+services:
+  # ── FastAPI backend ─────────────────────────────────────────────────────────
+  - type: web
+    name: nba-model-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile.api
+    dockerContext: .
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: nba-model-db
+          property: connectionString
+      - key: PYTHONPATH
+        value: /app
+      - key: MODEL_VERSION
+        value: v1.0
+      # Set these in the Render dashboard after deploying:
+      - key: ODDS_API_KEY
+        sync: false
+      - key: THE_ODDS_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+
+  # ── Next.js / static frontend ───────────────────────────────────────────────
+  - type: web
+    name: nba-model-frontend
+    runtime: static
+    # Copy public JSON assets next to the HTML so they're served together
+    buildCommand: cp -r webapp/public/* webapp/src/pages/ 2>/dev/null; true
+    staticPublishPath: ./nba-model/webapp/src/pages
+    plan: free
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: no-cache
+
+  # ── Daily prediction pipeline (cron) ────────────────────────────────────────
+  - type: cron
+    name: nba-daily-pipeline
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    schedule: "0 15 * * *"   # 10:00 AM ET (UTC-5) every day
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: nba-model-db
+          property: connectionString
+      - key: PYTHONPATH
+        value: /app
+      - key: ODDS_API_KEY
+        sync: false
+      - key: THE_ODDS_API_KEY
+        sync: false
+      - key: SLACK_WEBHOOK_URL
+        sync: false
