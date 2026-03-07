@@ -273,8 +273,13 @@ function gameCard(g) {
         <div class="sub-model"><span class="sub-name">LGBM</span><span class="sub-val" style="color:var(--blue)">${fmt(g.lgbm_margin || 0)}</span></div>
         <div class="sub-model"><span class="sub-name">ELO</span><span class="sub-val" style="color:var(--purple)">${fmt(g.elo_margin || 0)}</span></div>
         <div class="sub-model"><span class="sub-name">CONF</span><span class="sub-val" style="color:${(g.confidence||0) > 0.6 ? 'var(--green)' : 'var(--text2)'}">${Math.round((g.confidence||0)*100)}%</span></div>
-        <div class="sub-model"><span class="sub-name">PICK</span><span class="sub-val" style="color:${isVal ? 'var(--green)' : 'var(--text3)'}">${isVal ? pickTeam : '—'}</span></div>
+        <div class="sub-model"><span class="sub-name">PICK</span><span class="sub-val" style="color:${isVal ? 'var(--green)' : 'var(--text2)'}">${pickTeam}</span></div>
       </div>
+      ${g.vegas_spread != null ? `<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+        <span style="font-family:'Space Mono',monospace;font-size:8px;color:var(--text3);letter-spacing:0.1em">VEGAS LINE</span>
+        <span style="font-family:'Space Mono',monospace;font-size:11px;color:var(--text2)">${g.home_team} ${fmt(g.vegas_spread)}</span>
+        <span style="font-family:'Space Mono',monospace;font-size:10px;color:${Math.abs(g.edge||0) >= 2.5 ? 'var(--amber)' : 'var(--text3)'}">EDGE ${fmt(g.edge||0)}</span>
+      </div>` : ''}
     </div>
   </div>`;
 }
