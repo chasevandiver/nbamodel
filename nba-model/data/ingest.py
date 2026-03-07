@@ -22,25 +22,36 @@ NBA_STATS_BASE = "https://stats.nba.com/stats"
 ODDS_API_BASE = "https://api.the-odds-api.com/v4"
 
 NBA_HEADERS = {
-    "User-Agent": "Mozilla/5.0",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
     "Referer": "https://www.nba.com/",
+    "Origin": "https://www.nba.com",
     "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Accept-Encoding": "gzip, deflate, br",
+    "Connection": "keep-alive",
     "x-nba-stats-origin": "stats",
     "x-nba-stats-token": "true",
 }
 
+# Connect timeout, read timeout (stats.nba.com can be very slow)
+NBA_TIMEOUT = (10, 60)
 
-def get_nba_stats(endpoint: str, params: dict, retries: int = 3) -> Optional[dict]:
+
+def get_nba_stats(endpoint: str, params: dict, retries: int = 5) -> Optional[dict]:
     """Fetch from NBA Stats API with retry logic."""
     url = f"{NBA_STATS_BASE}/{endpoint}"
     for attempt in range(retries):
         try:
-            resp = requests.get(url, headers=NBA_HEADERS, params=params, timeout=30)
+            resp = requests.get(url, headers=NBA_HEADERS, params=params, timeout=NBA_TIMEOUT)
             resp.raise_for_status()
             return resp.json()
         except Exception as e:
             logger.warning(f"Attempt {attempt+1} failed for {endpoint}: {e}")
-            time.sleep(2 ** attempt)
+            if attempt < retries - 1:
+                backoff = min(2 ** attempt * 5, 60)  # 5s, 10s, 20s, 40s, capped at 60s
+                logger.info(f"Retrying {endpoint} in {backoff}s...")
+                time.sleep(backoff)
+    logger.error(f"All {retries} attempts failed for {endpoint}")
     return None
 
 
