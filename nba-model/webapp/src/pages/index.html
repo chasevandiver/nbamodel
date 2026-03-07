@@ -181,7 +181,7 @@
     <div class="sec-title">Best Bets Today</div>
     <div class="bets-table">
       <div class="bets-thead">
-        <div>Matchup</div><div>Pick</div><div>Model</div><div>Edge</div><div>Units</div><div>Confidence</div>
+        <div>Matchup</div><div>Pick</div><div>Vegas</div><div>Edge</div><div>Units</div><div>Confidence</div>
       </div>
       <div id="best-bets-body"><div class="loading">LOADING PICKS...</div></div>
     </div>
@@ -283,11 +283,14 @@ function gameCard(g) {
 function betRow(g) {
   const cp = Math.round((g.confidence || 0) * 100);
   const pickTeam = g.recommended_side === 'home' ? g.home_team : g.away_team;
+  const vegasStr = g.vegas_spread != null ? fmt(g.vegas_spread) : 'N/A';
+  const pickSpread = g.recommended_side === 'home' ? fmt(g.vegas_spread) : fmt(-g.vegas_spread);
+  const edgeColor = (g.edge || 0) > 0 ? 'var(--green)' : 'var(--amber)';
   return `<div class="bet-row">
     <div class="bet-matchup">${g.away_team} @ ${g.home_team}</div>
-    <div class="bet-pick">${pickTeam} ${g.recommended_side === 'home' ? '(HOME)' : '(AWAY)'}</div>
-    <div class="bet-spread" style="color:var(--green)">${fmt(g.predicted_margin || 0)}</div>
-    <div class="bet-edge">${fmt(g.edge || 0)} pts</div>
+    <div class="bet-pick">${pickTeam} ${pickSpread}</div>
+    <div class="bet-spread" style="color:var(--text2)">${vegasStr}</div>
+    <div class="bet-edge" style="color:${edgeColor}">${fmt(g.edge || 0)} pts</div>
     <div class="bet-spread" style="color:var(--amber)">${(g.suggested_units || 1).toFixed(1)}u</div>
     <div>
       <div style="display:flex;justify-content:space-between;margin-bottom:4px">
