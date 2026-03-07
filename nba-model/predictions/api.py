@@ -311,6 +311,7 @@ def get_today_predictions(db: Session = Depends(get_db)):
             "suggested_units": p.suggested_units,
             "lgbm_margin": p.lgbm_margin,
             "elo_margin": p.elo_margin,
+            "vegas_spread": p.vegas_spread,
         })
     return {"date": str(today), "games": result}
 
