@@ -35,7 +35,7 @@ services:
     runtime: static
     # Copy public JSON assets next to the HTML so they're served together
     buildCommand: cp -r webapp/public/* webapp/src/pages/ 2>/dev/null; true
-    staticPublishPath: ./nba-model/webapp/src/pages
+    staticPublishPath: ./webapp/src/pages
     plan: free
     headers:
       - path: /*
