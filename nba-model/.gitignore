@@ -1,0 +1,43 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+
+# ML artifacts (large files — store externally, not in git)
+models/saved/
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.h5
+
+# Data
+data/raw/
+data/processed/
+*.csv
+*.parquet
+
+# Next.js
+webapp/.next/
+webapp/node_modules/
+webapp/out/
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db

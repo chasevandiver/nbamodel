@@ -18,6 +18,10 @@ psycopg2-binary==2.9.9
 sqlalchemy==2.0.28
 alembic==1.13.1
 
+# API
+fastapi==0.110.0
+uvicorn==0.27.1
+
 # Pipeline / Scheduling
 prefect==2.16.5
 python-dotenv==1.0.1
