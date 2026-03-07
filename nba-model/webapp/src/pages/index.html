@@ -283,7 +283,7 @@ function gameCard(g) {
 function betRow(g) {
   const cp = Math.round((g.confidence || 0) * 100);
   const pickTeam = g.recommended_side === 'home' ? g.home_team : g.away_team;
-  const vegasStr = g.vegas_spread != null ? fmt(g.vegas_spread) : 'N/A';
+  const vegasStr = g.vegas_spread != null ? `${g.home_team} ${fmt(g.vegas_spread)}` : 'N/A';
   const pickSpread = g.recommended_side === 'home' ? fmt(g.vegas_spread) : fmt(-g.vegas_spread);
   const edgeColor = (g.edge || 0) > 0 ? 'var(--green)' : 'var(--amber)';
   return `<div class="bet-row">
